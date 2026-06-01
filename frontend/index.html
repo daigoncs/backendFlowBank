@@ -105,20 +105,20 @@
                 <span>FlowBank</span>
             </div>
             
-            <nav class="menu">
-                <a href="#" class="menu-item ativo">
-                    <i class="fa-solid fa-house"></i> Início
-                </a>
-                <a href="#" class="menu-item">
-                    <i class="fa-solid fa-money-bill-transfer"></i> Transferências
-                </a>
-                <a href="#" class="menu-item">
-                    <i class="fa-solid fa-credit-card"></i> Cartões
-                </a>
-                <a href="#" class="menu-item">
-                    <i class="fa-solid fa-chart-line"></i> Investimentos
-                </a>
-            </nav>
+           <nav class="menu">
+    <a href="#" class="menu-item ativo" onclick="mudarAba('inicio')">
+        <i class="fa-solid fa-house"></i> Início
+    </a>
+    <a href="#" class="menu-item" onclick="mudarAba('transferencias')">
+        <i class="fa-solid fa-money-bill-transfer"></i> Transferências
+    </a>
+    <a href="#" class="menu-item" onclick="mudarAba('cartoes')">
+        <i class="fa-solid fa-credit-card"></i> Cartões
+    </a>
+    <a href="#" class="menu-item" onclick="mudarAba('investimentos')">
+        <i class="fa-solid fa-chart-line"></i> Investimentos
+    </a>
+</nav>
 
             <div class="usuario-sidebar">
                 <i class="fa-solid fa-circle-user"></i>
@@ -134,7 +134,7 @@
         </aside>
 
         <!-- Conteúdo Principal -->
-        <main class="conteudo">
+        <main id="aba-inicio" class="conteudo">
             <header class="header-dashboard">
                 <h2>Olá, Karoline 👋</h2>
                 <p>Seja bem-vinda de volta</p>
@@ -253,6 +253,164 @@
                 </div>
             </section>
         </main>
+      <div id="aba-transferencias" class="conteudo" style="display: none;">
+        <div class="container-secao">
+            <h2 style="color: #1e293b; margin-bottom: 10px;">Área PIX e Transferências</h2>
+            <p style="color: #64748b; margin-bottom: 25px;">Envie dinheiro e consulte o seu histórico recente</p>
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                        <h3 style="margin-bottom: 15px; color: #1e293b;"><i class="fa-solid fa-money-bill-transfer" style="color: #003399;"></i> Nova Transferência</h3>
+                        <form onsubmit="alert('PIX enviado com sucesso!'); this.reset(); return false;">
+                            <input type="text" placeholder="Chave PIX (CPF, E-mail ou Celular)" required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: 'Poppins', sans-serif;">
+                            <input type="number" placeholder="Valor (R$)" required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: 'Poppins', sans-serif;">
+                            <button type="submit" style="background: #003399; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; font-family: 'Poppins', sans-serif; transition: 0.2s;">Transferir</button>
+                        </form>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="alert('Câmera ativada para leitura de QR Code!')" style="flex: 1; padding: 12px; background: white; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-family: 'Poppins', sans-serif; color: #1e293b; font-weight: 600;"><i class="fa-solid fa-qrcode" style="color: #003399;"></i> Ler QR Code</button>
+                        <button onclick="alert('Cole o código do PIX aqui')" style="flex: 1; padding: 12px; background: white; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-family: 'Poppins', sans-serif; color: #1e293b; font-weight: 600;"><i class="fa-solid fa-copy" style="color: #003399;"></i> Copia e Cola</button>
+                    </div>
+                </div>
+
+                <div style="flex: 1; min-width: 300px; background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <h3 style="margin-bottom: 20px; color: #1e293b;"><i class="fa-solid fa-clock-rotate-left" style="color: #003399;"></i> Histórico Recente</h3>
+                    
+                    <div style="display: flex; justify-content: space-between; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid #f1f5f9;">
+                        <div><strong style="color: #1e293b; display: block; font-size: 14px;">Karoline Alves</strong><small style="color: #64748b;">Hoje, 14:30 - PIX Enviado</small></div>
+                        <span style="color: #ef4444; font-weight: bold;">- R$ 150,00</span>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid #f1f5f9;">
+                        <div><strong style="color: #1e293b; display: block; font-size: 14px;">Restaurante Universitário</strong><small style="color: #64748b;">Ontem, 12:15 - Débito</small></div>
+                        <span style="color: #ef4444; font-weight: bold;">- R$ 22,50</span>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between;">
+                        <div><strong style="color: #1e293b; display: block; font-size: 14px;">Depósito Salário</strong><small style="color: #64748b;">05/05 - PIX Recebido</small></div>
+                        <span style="color: #22c55e; font-weight: bold;">+ R$ 2.400,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="aba-cartoes" class="conteudo" style="display: none;">
+        <div class="container-secao">
+            <h2 style="color: #1e293b; margin-bottom: 10px;">Meus Cartões</h2>
+            <p style="color: #64748b; margin-bottom: 25px;">Faça a gestão dos seus cartões físicos, virtuais e cadastre novos.</p>
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 12px; flex: 1; min-width: 320px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <h3 style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; color: #1e293b;">
+                        <span><i class="fa-solid fa-credit-card" style="color: #003399;"></i> Cartão Físico</span>
+                        <span style="font-size: 11px; background: #e2e8f0; padding: 4px 8px; border-radius: 6px; font-weight: bold;">MÚLTIPLO</span>
+                    </h3>
+                    <div style="background: linear-gradient(135deg, #003399, #001133); padding: 20px; border-radius: 12px; color: white; margin-bottom: 15px;">
+                        <p style="font-weight: bold; margin-bottom: 15px;">FlowBank <i class="fa-brands fa-mastercard" style="float: right; font-size: 20px;"></i></p>
+                        <p style="font-size: 18px; letter-spacing: 2px; margin-bottom: 15px;">•••• •••• •••• 4321</p>
+                        <p style="font-size: 12px; display: flex; justify-content: space-between;"><span>KAROLINE ALVES</span> <span>12/31</span></p>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 14px; color: #1e293b;">
+                        <span>Fatura atual: <strong style="color: #ef4444;">R$ 450,90</strong></span>
+                        <span>Limite disponível: <strong style="color: #22c55e;">R$ 2.500,00</strong></span>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 12px; flex: 1; min-width: 320px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <h3 style="margin-bottom: 10px; color: #1e293b;"><i class="fa-solid fa-wifi" style="color: #003399;"></i> Cartão Virtual</h3>
+                    <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Use para compras online e assinaturas com mais segurança.</p>
+                    <div style="background: #f8fafc; border: 1px dashed #cbd5e1; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 15px;">
+                        <p style="font-weight: bold; color: #003399; margin-bottom: 5px; font-size: 18px; letter-spacing: 1px;">•••• •••• •••• 8876</p>
+                        <p style="font-size: 13px; color: #64748b;">Validade: 05/28 &nbsp;|&nbsp; CVV: ***</p>
+                    </div>
+                    <button onclick="alert('Dados do seu Cartão Virtual:\nNúmero: 5543 9988 2211 8876\nCVV: 492')" style="display: block; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #003399; color: #003399; background: transparent; cursor: pointer; text-align: center; font-weight: bold; font-family: 'Poppins', sans-serif; transition: 0.2s;">Revelar Dados</button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="background: white; padding: 20px; border-radius: 12px; flex: 1; min-width: 320px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <h3 style="margin-bottom: 15px; color: #1e293b;"><i class="fa-solid fa-sliders" style="color: #003399;"></i> Configurações</h3>
+                    <button onclick="alert('Cartões bloqueados temporariamente com sucesso!')" style="display: block; width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; text-align: left; font-family: 'Poppins', sans-serif; font-size: 14px; color: #1e293b;"><i class="fa-solid fa-lock" style="width: 25px; color: #ef4444;"></i> Bloquear Cartões</button>
+                    <button onclick="alert('Tela de ajuste de limite liberada.')" style="display: block; width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; text-align: left; font-family: 'Poppins', sans-serif; font-size: 14px; color: #1e293b;"><i class="fa-solid fa-arrow-up-right-dots" style="width: 25px; color: #22c55e;"></i> Ajustar Limite</button>
+                    <button onclick="alert('Código de barras copiado: 34191.09008 61713.957308 71444.640008 5 95000000045090')" style="display: block; width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; cursor: pointer; text-align: left; font-family: 'Poppins', sans-serif; font-size: 14px; color: #1e293b;"><i class="fa-solid fa-file-invoice-dollar" style="width: 25px; color: #003399;"></i> Pagar Fatura</button>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 12px; flex: 1; min-width: 320px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <h3 style="margin-bottom: 10px; color: #1e293b;"><i class="fa-solid fa-plus" style="color: #003399;"></i> Adicionar Cartão</h3>
+                    <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Vincule um cartão de débito ou crédito de outro banco.</p>
+                    <form onsubmit="alert('Novo cartão validado e vinculado com sucesso!'); this.reset(); return false;">
+                        <select required style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: 'Poppins', sans-serif; color: #64748b;">
+                            <option value="" disabled selected>Tipo de Cartão</option>
+                            <option value="credito">Cartão de Crédito</option>
+                            <option value="debito">Cartão de Débito</option>
+                        </select>
+                        <input type="text" placeholder="Número do Cartão" required maxlength="16" pattern="\d{16}" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: 'Poppins', sans-serif;">
+                        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                            <input type="text" placeholder="MM/AA" required maxlength="5" style="width: 50%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: 'Poppins', sans-serif;">
+                            <input type="password" placeholder="CVV" required maxlength="3" style="width: 50%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: 'Poppins', sans-serif;">
+                        </div>
+                        <button type="submit" style="background: #003399; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; font-family: 'Poppins', sans-serif; transition: 0.2s;">Vincular Cartão</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="aba-investimentos" class="conteudo" style="display: none;">
+        <div class="container-secao">
+            <h2 style="color: #1e293b; margin-bottom: 10px;">Investimentos</h2>
+            <p style="color: #64748b; margin-bottom: 25px;">Acompanhe o seu patrimônio e descubra novas oportunidades para o seu dinheiro render.</p>
+
+            <div style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 30px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h3 style="margin-bottom: 5px; color: #1e293b; font-size: 16px;"><i class="fa-solid fa-chart-pie" style="color: #003399; margin-right: 8px;"></i> Meu Patrimônio</h3>
+                    <p style="font-size: 28px; font-weight: bold; color: #22c55e;">R$ 1.550,00</p>
+                    <p style="color: #64748b; font-size: 13px;">Rendendo 100% do CDI na sua conta FlowBank.</p>
+                </div>
+                <div>
+                    <button onclick="alert('O resgate do seu saldo foi solicitado e cairá na sua conta em alguns minutos.')" style="background: transparent; color: #003399; border: 2px solid #003399; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Poppins', sans-serif; transition: 0.2s;">Resgatar</button>
+                </div>
+            </div>
+
+            <h3 style="color: #1e293b; margin-bottom: 15px; font-size: 18px;"><i class="fa-solid fa-rocket" style="color: #003399;"></i> Explorar Produtos</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="background: white; padding: 20px; border-radius: 12px; flex: 1; min-width: 280px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span style="background: #dbeafe; color: #1d4ed8; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">RENDA FIXA</span>
+                        <i class="fa-solid fa-shield-halved" style="color: #64748b;"></i>
+                    </div>
+                    <h4 style="color: #1e293b; margin-bottom: 5px; font-size: 16px;">CDB FlowBank Max</h4>
+                    <p style="color: #22c55e; font-weight: bold; margin-bottom: 10px; font-size: 18px;">110% do CDI</p>
+                    <p style="color: #64748b; font-size: 13px; margin-bottom: 20px; min-height: 40px;">Liquidez diária. Baixo risco, garantido pelo FGC.</p>
+                    <button onclick="alert('Aplicação no CDB FlowBank iniciada!')" style="background: #003399; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; font-family: 'Poppins', sans-serif;">Investir</button>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px; flex: 1; min-width: 280px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span style="background: #fce7f3; color: #be185d; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">TESOURO DIRETO</span>
+                        <i class="fa-solid fa-building-columns" style="color: #64748b;"></i>
+                    </div>
+                    <h4 style="color: #1e293b; margin-bottom: 5px; font-size: 16px;">Tesouro IPCA+ 2029</h4>
+                    <p style="color: #22c55e; font-weight: bold; margin-bottom: 10px; font-size: 18px;">IPCA + 5,80%</p>
+                    <p style="color: #64748b; font-size: 13px; margin-bottom: 20px; min-height: 40px;">Proteja seu dinheiro da inflação com títulos do governo.</p>
+                    <button onclick="alert('Redirecionando para o ambiente do Tesouro Nacional...')" style="background: #003399; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; font-family: 'Poppins', sans-serif;">Investir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function mudarAba(idAba) {
+            // Esconde todas as abas
+            document.getElementById('aba-inicio').style.display = 'none';
+            document.getElementById('aba-transferencias').style.display = 'none';
+            document.getElementById('aba-cartoes').style.display = 'none';
+            document.getElementById('aba-investimentos').style.display = 'none';
+
+            // Mostra apenas a aba que foi clicada
+            document.getElementById('aba-' + idAba).style.display = 'block';
+        }
+    </script>
     </div>
 
     <script>
@@ -363,4 +521,6 @@ document.addEventListener('DOMContentLoaded', function() {
     </script>
 
 </body>
+
+    </script>
 </html>

@@ -512,3 +512,68 @@ a:hover {
         grid-template-columns: 1fr;
     }
 }
+/* Remove qualquer padding extra e define o fundo */
+.conteudo {
+    min-height: 100vh;
+    padding: 30px 20px 80px 20px;
+    box-sizing: border-box;
+    background-color: #f4f5f7;
+    width: 100%;
+}
+
+/* Cria um container para limitar a largura e centralizar na tela */
+.container-secao {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto; /* É essa linha que faz a mágica de centralizar sem quebrar o JS! */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+/* ========================================================
+   NOVO ESTILO DAS CAIXAS DE LOGIN E CADASTRO (FUNDO AZUL)
+   ======================================================== */
+
+/* 1. O Quadrado Principal - Fundo Azul Escuro */
+.caixa-acesso {
+    background-color: #003399 !important; /* Azul da marca FlowBank */
+    border-radius: 15px; /* Mantém as bordas arredondadas */
+}
+
+/* 2. Textos dentro do quadrado - Brancos (para contrastar com o azul) */
+.caixa-acesso h1,
+.caixa-acesso label,
+.caixa-acesso a,
+.link-rodape,
+.link-rodape a {
+    color: #ffffff !important;
+}
+
+/* 3. Os Campos de Texto (Inputs) - Fundo Branco e texto escuro */
+.input-group input {
+    background-color: #ffffff !important;
+    color: #1e293b !important; /* Cor do texto quando o utilizador digita */
+    border: 1px solid #cbd5e1 !important;
+}
+
+/* 4. Os Ícones dentro dos campos (utilizador e cadeado) - Cor escura */
+.input-group .icone {
+    color: #64748b !important;
+}
+
+/* 5. O Botão de Login/Cadastro - Fundo Branco e letra Azul */
+.btn-principal {
+    background-color: #ffffff !important;
+    color: #003399 !important;
+    font-weight: bold !important;
+    border: none !important;
+}
+
+.btn-principal:hover {
+    background-color: #f1f5f9 !important;
+}
+/* Faz o texto de dica (Usuário, Senha, CPF...) aparecer no fundo branco */
+.input-group input::placeholder {
+    color: #64748b !important; /* Um tom de cinza escuro elegante */
+    opacity: 1 !important; /* Força o navegador a mostrar a cor forte */
+}
